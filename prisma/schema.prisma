@@ -1,0 +1,30 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Session {
+  id                String   @id @default(uuid())
+  createdAt         DateTime @default(now())
+  objectId          String
+  objectLabel       String
+  doodlePngPath     String?
+  doodlePngBase64     String?  // base64로 저장할 경우
+  combinedPngPath   String?
+  combinedPngBase64 String?  // base64로 저장할 경우
+  metricsJson       String   // JSON string
+  strokesJson       String   // JSON string (리플레이용)
+  reasoningText     String?  // 사유 요약 문장
+  transcriptText    String?  // STT 원문 (내부용, 화면에 표시 안 함)
+  userImageBase64  String?  // 사용자가 업로드한 이미지 (base64)
+
+  @@index([createdAt])
+}
+
